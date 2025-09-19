@@ -1,67 +1,186 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAP Garland, LLC</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ARTIST INCLUSIVE, LLC — Venice, CA</title>
+  <meta name="description" content="Artistique studio & collective in Venice, CA. Exhibitions, commissions, workshops, and curated prints. Call +1 413 847 7873 or email service@quantirae.shop." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #f0f0f0;
-      color: #333;
+    :root{
+      --bg:#0a0a0a;          /* Monochrome Luxury base */
+      --panel:#0f0f10;       /* deep slate */
+      --card:#121214;        /* cards */
+      --ink:#ffffff;         /* main text */
+      --muted:#9ca3af;       /* muted grey */
+      --red:#ef4444;         /* accent red */
+      --ring:rgba(239,68,68,.28);
+      --radius:18px; --shadow:0 22px 44px rgba(0,0,0,.55); --maxw:1200px;
     }
-    header {
-      background-color: #003366;
-      color: white;
-      padding: 30px 20px;
-      text-align: center;
-    }
-    section {
-      max-width: 800px;
-      margin: 40px auto;
-      padding: 0 20px;
-    }
-    h1, h2 {
-      color: #003366;
-    }
-    .contact {
-      background: #fff;
-      padding: 20px;
-      border-left: 5px solid #003366;
-      margin-top: 30px;
-    }
-    footer {
-      background-color: #003366;
-      color: white;
-      text-align: center;
-      padding: 15px;
-      margin-top: 50px;
-    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif; background:linear-gradient(180deg,#060606,#0b0b0c); color:var(--ink)}
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+    .container{max-width:var(--maxw); margin:0 auto; padding:0 20px}
+
+    header{position:sticky; top:0; z-index:60; backdrop-filter:saturate(1.1) blur(10px); background:color-mix(in srgb, #0a0a0a 85%, transparent); border-bottom:1px solid rgba(255,255,255,.08)}
+    .nav{display:flex; align-items:center; justify-content:space-between; height:72px}
+    .brand{display:flex; align-items:center; gap:.7rem; font-weight:900; letter-spacing:.2px; color:var(--red)}
+    .logo{width:42px; height:42px; border-radius:12px; background:linear-gradient(135deg,var(--red),#7a1111); display:grid; place-items:center; color:#fff; font-weight:900; box-shadow:0 10px 24px var(--ring)}
+    .nav ul{display:flex; gap:22px; list-style:none; margin:0; padding:0}
+    .nav a{font-weight:700; color:#f3f4f6}
+
+    .hero{position:relative; isolation:isolate}
+    .hero .wrap{padding:96px 0 62px; text-align:center; background:radial-gradient(1100px 540px at 50% -40%, rgba(239,68,68,.20), transparent)}
+    .tag{display:inline-flex; align-items:center; gap:.45rem; padding:7px 12px; border-radius:999px; background:rgba(239,68,68,.12); color:#fecaca; border:1px solid rgba(239,68,68,.35); font-weight:800}
+    .hero h1{font-size:clamp(2rem,4.2vw,3.4rem); margin:14px 0 8px}
+    .hero p{color:var(--muted); max-width:860px; margin:0 auto}
+    .cta{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:18px}
+    .btn{display:inline-flex; align-items:center; gap:.6rem; padding:14px 18px; border-radius:14px; background:linear-gradient(135deg,var(--red),#ff6b6b); color:#2b0e0e; font-weight:900; border:none; cursor:pointer; box-shadow:var(--shadow)}
+    .btn.ghost{background:transparent; border:2px solid var(--red); color:#fff}
+
+    section{padding:72px 0}
+    section .head{text-align:center; margin-bottom:22px}
+    section h2{font-size:clamp(1.5rem,2.5vw,2.2rem); margin:0}
+    .muted{color:var(--muted)}
+    .card{background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); box-shadow:var(--shadow)}
+    .pad{padding:22px}
+
+    .grid{display:grid; gap:18px}
+    .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media (max-width: 980px){.grid-3{grid-template-columns:1fr 1fr}}
+    @media (max-width: 680px){.grid-3,.grid-2{grid-template-columns:1fr}}
+
+    .gallery{display:grid; gap:14px; grid-template-columns:repeat(4,minmax(0,1fr))}
+    .gallery .item{border-radius:16px; overflow:hidden; border:1px solid rgba(255,255,255,.1)}
+    .gallery .item img{aspect-ratio: 4 / 3; object-fit:cover}
+    @media(max-width:1100px){.gallery{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:720px){.gallery{grid-template-columns:repeat(1,1fr)}}
+
+    footer{padding:34px 0; border-top:1px solid rgba(255,255,255,.08); color:var(--muted); text-align:center}
+
+    .reveal{opacity:0; transform:translateY(18px); transition:all .6s ease}
+    .reveal.show{opacity:1; transform:none}
   </style>
 </head>
 <body>
+  <!-- Header -->
   <header>
-    <h1>CAP Garland, LLC</h1>
-    <p>Private Investment Fund</p>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="logo">🎨</span>
+        <span>ARTIST INCLUSIVE, LLC</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#exhibitions">Exhibitions</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <section>
-    <h2>About Us</h2>
-    <p>CAP Garland, LLC is a Washington-based private investment fund focused on delivering value through diversified investment strategies.</p>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="container">
+        <span class="tag">Black & Red • Artistique Collective</span>
+        <h1>Where bold artists meet inclusive curation.</h1>
+        <p>We champion diverse voices through exhibitions, commissions and workshops — blending contemporary expression with accessible experiences in Venice, CA.</p>
+        <div class="cta">
+          <a class="btn" href="tel:+14138477873">Call +1 413 847 7873</a>
+          <a class="btn ghost" href="mailto:service@quantirae.shop">Email Us</a>
+          <a class="btn ghost" href="#exhibitions">Upcoming Shows</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <h2>Contact</h2>
-    <div class="contact">
-      <p><strong>Address:</strong> 915 W 2nd Ave, Spokane, WA 99201</p>
-      <p><strong>Email:</strong> <a href="mailto:ryanberg@capgarland.shop">ryanberg@capgarland.shop</a></p>
-      <p><strong>Phone:</strong> (509) 822-3850</p>
+  <!-- Exhibitions / Services -->
+  <section id="exhibitions">
+    <div class="container">
+      <div class="head">
+        <h2>Programs</h2>
+        <p class="muted">Curated shows • Commissions • Workshops</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card pad reveal"><h3>Exhibitions</h3><p class="muted">Rotating shows featuring emerging & established artists.</p></div>
+        <div class="card pad reveal"><h3>Commissions</h3><p class="muted">Custom works for homes, offices and hospitality spaces.</p></div>
+        <div class="card pad reveal"><h3>Workshops</h3><p class="muted">Hands‑on sessions led by practicing artists.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <div class="container">
+      <div class="head">
+        <h2>Gallery</h2>
+        <p class="muted">Selected works</p>
+      </div>
+      <div class="gallery reveal">
+        <div class="item"><img src="https://media.artsper.com/artwork/470020_1_m.jpg" alt="Abstract artwork"/></div>
+        <div class="item"><img src="https://cs1.livemaster.ru/storage/98/5e/7a793dfbd07f1f8c263a093ce69r--kartiny-i-panno-tet-a-tet.jpg" alt="Portrait artwork"/></div>
+        <div class="item"><img src="https://avatars.mds.yandex.net/i?id=c21b6f7c20336793a5903f6a897466b947ad2c99-16337306-images-thumbs&n=13" alt="Gallery scene"/></div>
+        <div class="item"><img src="https://artnow.ru/img/1199000/1199634.jpg" alt="Landscape artwork"/></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="head"><h2>About Us</h2></div>
+      <div class="grid grid-2">
+        <div class="card pad reveal"><h3>ARTIST INCLUSIVE, LLC</h3><p class="muted">We curate, produce and publish contemporary art with an inclusive lens — partnering with creators across media to deliver compelling installations and collectible prints.</p></div>
+        <div class="card pad reveal"><h3>Location</h3><p class="muted">Venice, CA 90291‑2777, United States. Open by appointment & for public events.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="head">
+        <h2>Contact</h2>
+        <p class="muted">Collaborations & inquiries</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card pad reveal">
+          <p><strong>Company:</strong> ARTIST INCLUSIVE, LLC<br>
+          <strong>City:</strong> Venice, CA 90291‑2777, United States<br>
+          <strong>Phone:</strong> <a href="tel:+14138477873">+1 413 847 7873</a><br>
+          <strong>Email:</strong> <a href="mailto:service@quantirae.shop">service@quantirae.shop</a></p>
+          <form onsubmit="event.preventDefault(); alert('Thanks! We will reply shortly.');" style="margin-top:12px">
+            <input aria-label="Your name" required placeholder="Your name" style="width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:#0e0e10; color:#fff; margin-bottom:10px" />
+            <input aria-label="Email" type="email" required placeholder="Email" style="width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:#0e0e10; color:#fff; margin-bottom:10px" />
+            <textarea rows="5" aria-label="Message" required placeholder="Tell us about your project or the artwork you’re interested in..." style="width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:#0e0e10; color:#fff; margin-bottom:10px"></textarea>
+            <button class="btn" type="submit">Send</button>
+          </form>
+        </div>
+        <div class="card pad reveal">
+          <iframe style="width:100%; height:340px; border:0; border-radius:14px" src="https://www.google.com/maps?q=Venice,+CA+90291&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
     </div>
   </section>
 
   <footer>
-    &copy; 2025 CAP Garland, LLC. All rights reserved.
+    <div class="container">
+      <p>© <span id="year"></span> ARTIST INCLUSIVE, LLC. All rights reserved.</p>
+    </div>
   </footer>
+
+  <script>
+    const io = new IntersectionObserver(entries => { entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('show'); }); }, {threshold:.14});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
